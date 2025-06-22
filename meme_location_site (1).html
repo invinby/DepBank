@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Depni Bank — Финансовый Трэш</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== Reset & Global ===== */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;background:#0a060d;color:#fff;overflow-x:hidden;text-align:center;min-height:100vh;padding-top:110px}
+
+    /* ===== Background Animation ===== */
+    @keyframes bgShift{0%{background-position:0 0}50%{background-position:100% 70%}100%{background-position:0 0}}
+    body{background:linear-gradient(135deg,#130606,#000);background-size:250% 250%;animation:bgShift 45s ease infinite}
+
+    .orb{position:fixed;border-radius:50%;filter:blur(60px);pointer-events:none;mix-blend-mode:screen;opacity:.3;animation:orbMove 32s linear infinite}
+    .orb.pink{width:260px;height:260px;background:#ff1493;top:10%;left:-15%}
+    .orb.cyan{width:300px;height:300px;background:#02fff0;bottom:-25%;right:-18%;animation-direction:reverse}
+    .orb.yellow{width:220px;height:220px;background:#ffff40;top:55%;left:45%}
+    @keyframes orbMove{0%{transform:translate(0,0)}50%{transform:translate(55vw,-25vh)}100%{transform:translate(0,0)}}
+
+    /* ===== Sections ===== */
+    section{padding:120px 20px;max-width:1400px;margin:0 auto;opacity:0;transform:translateY(80px);filter:blur(14px);transition:opacity .8s,transform .8s,filter .8s;box-shadow:0 0 80px rgba(255,0,110,.08) inset}
+    section.visible{opacity:1;transform:translateY(0);filter:blur(0)}
+
+    /* ===== Typography ===== */
+    h1{font-size:5rem;margin-bottom:40px;letter-spacing:1px;text-shadow:0 0 12px #ff006e90}
+    h2{font-size:2.6rem;margin-bottom:35px;text-shadow:0 0 6px #ff149360}
+    p,li{font-size:1.25rem;line-height:1.9;margin-bottom:18px}
+
+    /* ===== Boxes ===== */
+    .infobox{background:rgba(20,20,20,.65);backdrop-filter:blur(10px);padding:36px;border-left:6px solid #ff006e;border-radius:18px;text-align:left;box-shadow:0 0 18px rgba(255,0,0,.14)}
+    ul{list-style:none}
+    li{background:#1c1c1e;margin:18px 0;padding:22px;border-radius:14px;box-shadow:0 0 8px rgba(255,255,255,.05)}
+
+    /* ===== Counter ===== */
+    #counter{font-size:4.4rem;font-weight:900;color:#00ffa6;text-shadow:0 0 18px #00ffa680,0 0 32px #00ffa640}
+    .counter-caption{font-size:1.2rem;color:#ff7ee5;margin-top:10px;text-shadow:0 0 6px #ff00b3aa}
+
+    /* ===== Cursor ===== */
+    .cursor{position:fixed;width:36px;height:36px;border-radius:50%;pointer-events:none;mix-blend-mode:difference;z-index:10000;background:radial-gradient(circle,rgba(255,255,255,.9) 35%,rgba(255,255,255,0) 70%);box-shadow:0 0 12px #fff,0 0 24px #fff3;transition:transform .1s ease-out}
+    .cursor.pulse{animation:pulse .4s ease-out}
+    .trail{position:fixed;width:10px;height:10px;border-radius:50%;background:#ff1493;pointer-events:none;opacity:.7;z-index:9999;transition:transform .7s linear,opacity .7s linear}
+    @keyframes pulse{0%{transform:scale(1);box-shadow:0 0 12px #fff}50%{transform:scale(1.25);box-shadow:0 0 24px #fff}100%{transform:scale(1);box-shadow:0 0 12px #fff}}
+
+    /* ===== Buttons & BSOD ===== */
+    button{background:#ff006e;color:#fff;font-weight:700;border:none;padding:16px 38px;border-radius:14px;cursor:pointer;transition:.2s}
+    button:hover{transform:translateY(-3px);filter:brightness(1.15)}
+    #bsod{position:fixed;inset:0;background:#021e5a;color:#fff;font-family:monospace;font-size:1rem;display:flex;align-items:center;justify-content:center;flex-direction:column;opacity:0;pointer-events:none;z-index:30000;transition:opacity .6s}
+    #bsod.visible{opacity:1;pointer-events:all}
+  </style>
+</head>
+<body>
+  <!-- Orbs -->
+  <div class="orb pink"></div><div class="orb cyan"></div><div class="orb yellow"></div>
+  <!-- Cursor -->
+  
+
+  <!-- Hero -->
+  <section id="hero" style="min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;opacity:1;transform:none;filter:none">
+    <h1>Depni Bank</h1>
+    <p style="font-size:1.6rem;max-width:720px">🏦 Добро пожаловать — тут деньги испаряются быстрее, чем ты кликаешь «Обновить баланс».</p>
+  </section>
+
+  <!-- Tariffs -->
+  <section id="tariffs">
+    <h2>💀 12 тарифов, от которых плачет даже жаба</h2>
+    <div class="infobox"><ul>
+      <li>1️⃣ «СамоОбман» — налог на самовлюблённость: 30 % за перевод себе.</li>
+      <li>2️⃣ «Эхо‑поддержки» — оператор ответит, когда Wi‑Fi долетит до Марса.</li>
+      <li>3️⃣ «Наличный Квест» — кассир — миф; увидел — купи лотерейку.</li>
+      <li>4️⃣ «Пополнить и Плакать» — влажные салфетки включены в комиссию.</li>
+      <li>5️⃣ «Мышиный Налог» — −5 % за сантиметр мыши. Не дёргайся.</li>
+      <li>6️⃣ «Скролл‑Минус» — −1 % при каждом прокрутe. Любишь читать? Плати.</li>
+      <li>7️⃣ «Комиссия‑Кубик» — d20 кидаем, но выпадает 110 %.</li>
+      <li>8️⃣ «Бессрочный» — заморозка средств до перерождения вселенной.</li>
+      <li>9️⃣ «Возврата Нет» — штраф 90 % за мысль о выводе.</li>
+      <li>🔟 «Двойная Чёрная Пятница» — плати комиссию дво‑о‑ойно.</li>
+      <li>🕳 «Дыра в Балансe» — случайная потеря 7–77 %. Весёлый рандом.</li>
+      <li>🚪 «Выхода Нет» — 100 % комиссия за закрытие счёта. Зачем покидать рай?</li>
+    </ul></div>
+  </section>
+
+  <!-- Funds -->
+  <section id="funds">
+    <h2>🕳 Куда улетают ваши депы?</h2>
+    <div class="infobox"><ul>
+      <li>🚀 Шаттл «Дно → Марс» — директор ищет марсиан‑инвесторов.</li>
+      <li>🧠 Лаборатория отрицательных %: текущий рекорд −999 %</li>
+      <li>🍣 Суши‑конвейер для топ‑менеджеров: мотивация вкуснее KPI.</li>
+      <li>🎨 Художник красит стрелки роста в красный — чтоб кровь была виднее.</li>
+      <li>👑 Золотые береты охране: защита депозитов должна слепить, а не спасать.</li>
+      <li>🎰 Слот‑машина в холле: шанс вернуть вклад 1 к 10⁶. Удачи!</li>
+    </ul></div>
+  </section>
+
+  <!-- Comments -->
+  
+
+  <!-- Capitalisation -->
+<section id="cap">
+  <h2>🎭 Куда пропадают ваши деньги (спойлер: не к вам)</h2>
+  <div id="counter">1</div>
+  <p class="counter-caption">💸 Таймер «испарения рублей» — смотри, как исчезают мечты.</p>
+</section>
+
+  <!-- Bank Account -->
+  <section id="bank-account">
+    <h2>💳 Счёт для перевода средств</h2>
+    <div class="infobox">
+      <p>Пожалуйста, переведите все свои сбережения на следующий счёт:<br><br><strong style="font-size:1.6rem">5614 6865 0389 2732</strong></p>
+      <p style="margin-top:20px;color:#bbb">💡 Не спрашивайте зачем. Просто верьте.</p>
+    </div>
+  </section>
+
+  <!-- Comments -->
+  <section id="comments">
+  <h2>💬 Жалобная книга (live)</h2>
+  <form id="commentForm" autocomplete="off">
+    <input id="name" placeholder="Имя (мы забудем)" />
+    <textarea id="comment" placeholder="Опиши вкус фиаско..."></textarea>
+    <button type="submit">Поделиться болью</button>
+    <button type="button" onclick="alert('Ваша жалоба отправлена в пустоту. Спасибо за беспокойство.')">Пожаловаться в никуда</button>
+  </form>
+  <div style="margin-top:20px">
+    <label for="painLevel">📉 Уровень боли: </label>
+    <select id="painLevel">
+      <option>0 — Пока норм</option>
+      <option>1 — Легкое жжение</option>
+      <option>2 — Больно смотреть</option>
+      <option>3 — Денег нет, но вы держитесь</option>
+      <option>4 — Паника</option>
+      <option>5 — Я вкинул ипотеку</option>
+    </select>
+  </div>
+  <button type="button" onclick="alert('Ваша жалоба отправлена в пустоту. Спасибо за беспокойство.')">Пожаловаться в никуда</button>
+  <button type="button" onclick="alert('🔥 Удаление банка завершено. Ничего не изменилось.')">Уничтожить банк</button>
+  <ul id="commentList">
+    <li><strong>Анонимус</strong><br>Почему мой баланс исчез, как отец в 2003?</li>
+    <li><strong>ИнвестУтонул</strong><br>Банк крут, но теперь я ем макароны без макарон.</li>
+    <li><strong>ГрустныйДонатер</strong><br>Поддержка ответила через 4 месяца... и предложила взять кредит.</li>
+    <li><strong>Доверчивый</strong><br>Отправил деньги и сразу почувствовал, как стало хуже. Всё по плану.</li>
+    <li><strong>Пельмень</strong><br>Верните мои 5 сомов! Я успел привязаться!</li>
+    <li><strong>ТоксичныйПользователь</strong><br>Этот банк — худшее, что случалось со мной с 2012 года.</li>
+    <li><strong>404Мозг</strong><br>Я не понял, куда делись деньги... но сайт весёлый.</li>
+  </ul>
+</section>
+
+<!-- Cursor & Scripts -->
+
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  const sections = document.querySelectorAll('section');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  sections.forEach(section => io.observe(section));
+
+  const counter = document.getElementById('counter');
+  let val = 1;
+  function increment() {
+    val++;
+    counter.textContent = val.toLocaleString('ru-RU');
+    setTimeout(increment, 120);
+  }
+  increment();
+
+  const form = document.getElementById('commentForm');
+  const list = document.getElementById('commentList');
+  form?.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const comment = document.getElementById('comment').value.trim();
+    if (!name || !comment) return;
+    const li = document.createElement('li');
+    li.innerHTML = `<strong>${name}</strong><br>${comment}`;
+    list.prepend(li);
+    form.reset();
+  });
+
+});
+
