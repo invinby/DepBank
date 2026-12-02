@@ -6,12 +6,10 @@
   <title>Depni Bank — Финансовый Трэш</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet" />
   <style>
-    /* ===== Reset & Global ===== */
     *{box-sizing:border-box;margin:0;padding:0}
     html{scroll-behavior:smooth}
     body{font-family:'Inter',sans-serif;background:#0a060d;color:#fff;overflow-x:hidden;text-align:center;min-height:100vh;padding-top:110px}
 
-    /* ===== Background Animation ===== */
     @keyframes bgShift{0%{background-position:0 0}50%{background-position:100% 70%}100%{background-position:0 0}}
     body{background:linear-gradient(135deg,#130606,#000);background-size:250% 250%;animation:bgShift 45s ease infinite}
 
@@ -21,31 +19,25 @@
     .orb.yellow{width:220px;height:220px;background:#ffff40;top:55%;left:45%}
     @keyframes orbMove{0%{transform:translate(0,0)}50%{transform:translate(55vw,-25vh)}100%{transform:translate(0,0)}}
 
-    /* ===== Sections ===== */
     section{padding:120px 20px;max-width:1400px;margin:0 auto;opacity:0;transform:translateY(80px);filter:blur(14px);transition:opacity .8s,transform .8s,filter .8s;box-shadow:0 0 80px rgba(255,0,110,.08) inset}
     section.visible{opacity:1;transform:translateY(0);filter:blur(0)}
 
-    /* ===== Typography ===== */
     h1{font-size:5rem;margin-bottom:40px;letter-spacing:1px;text-shadow:0 0 12px #ff006e90}
     h2{font-size:2.6rem;margin-bottom:35px;text-shadow:0 0 6px #ff149360}
     p,li{font-size:1.25rem;line-height:1.9;margin-bottom:18px}
 
-    /* ===== Boxes ===== */
     .infobox{background:rgba(20,20,20,.65);backdrop-filter:blur(10px);padding:36px;border-left:6px solid #ff006e;border-radius:18px;text-align:left;box-shadow:0 0 18px rgba(255,0,0,.14)}
     ul{list-style:none}
     li{background:#1c1c1e;margin:18px 0;padding:22px;border-radius:14px;box-shadow:0 0 8px rgba(255,255,255,.05)}
 
-    /* ===== Counter ===== */
     #counter{font-size:4.4rem;font-weight:900;color:#00ffa6;text-shadow:0 0 18px #00ffa680,0 0 32px #00ffa640}
     .counter-caption{font-size:1.2rem;color:#ff7ee5;margin-top:10px;text-shadow:0 0 6px #ff00b3aa}
 
-    /* ===== Cursor ===== */
     .cursor{position:fixed;width:36px;height:36px;border-radius:50%;pointer-events:none;mix-blend-mode:difference;z-index:10000;background:radial-gradient(circle,rgba(255,255,255,.9) 35%,rgba(255,255,255,0) 70%);box-shadow:0 0 12px #fff,0 0 24px #fff3;transition:transform .1s ease-out}
     .cursor.pulse{animation:pulse .4s ease-out}
     .trail{position:fixed;width:10px;height:10px;border-radius:50%;background:#ff1493;pointer-events:none;opacity:.7;z-index:9999;transition:transform .7s linear,opacity .7s linear}
     @keyframes pulse{0%{transform:scale(1);box-shadow:0 0 12px #fff}50%{transform:scale(1.25);box-shadow:0 0 24px #fff}100%{transform:scale(1);box-shadow:0 0 12px #fff}}
 
-    /* ===== Buttons & BSOD ===== */
     button{background:#ff006e;color:#fff;font-weight:700;border:none;padding:16px 38px;border-radius:14px;cursor:pointer;transition:.2s}
     button:hover{transform:translateY(-3px);filter:brightness(1.15)}
     #bsod{position:fixed;inset:0;background:#021e5a;color:#fff;font-family:monospace;font-size:1rem;display:flex;align-items:center;justify-content:center;flex-direction:column;opacity:0;pointer-events:none;z-index:30000;transition:opacity .6s}
@@ -53,18 +45,14 @@
   </style>
 </head>
 <body>
-  <!-- Orbs -->
   <div class="orb pink"></div><div class="orb cyan"></div><div class="orb yellow"></div>
-  <!-- Cursor -->
   
 
-  <!-- Hero -->
   <section id="hero" style="min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;opacity:1;transform:none;filter:none">
     <h1>Depni Bank</h1>
     <p style="font-size:1.6rem;max-width:720px">🏦 Добро пожаловать — тут деньги испаряются быстрее, чем ты кликаешь «Обновить баланс».</p>
   </section>
 
-  <!-- Tariffs -->
   <section id="tariffs">
     <h2>💀 12 тарифов, от которых плачет даже жаба</h2>
     <div class="infobox"><ul>
@@ -83,7 +71,6 @@
     </ul></div>
   </section>
 
-  <!-- Funds -->
   <section id="funds">
     <h2>🕳 Куда улетают ваши депы?</h2>
     <div class="infobox"><ul>
@@ -96,17 +83,12 @@
     </ul></div>
   </section>
 
-  <!-- Comments -->
-  
-
-  <!-- Capitalisation -->
 <section id="cap">
   <h2>🎭 Куда пропадают ваши деньги (спойлер: не к вам)</h2>
   <div id="counter">1</div>
   <p class="counter-caption">💸 Таймер «испарения рублей» — смотри, как исчезают мечты.</p>
 </section>
 
-  <!-- Bank Account -->
   <section id="bank-account">
     <h2>💳 Счёт для перевода средств</h2>
     <div class="infobox">
@@ -115,7 +97,6 @@
     </div>
   </section>
 
-  <!-- Comments -->
   <section id="comments">
   <h2>💬 Жалобная книга (live)</h2>
   <form id="commentForm" autocomplete="off">
@@ -147,8 +128,6 @@
     <li><strong>404Мозг</strong><br>Я не понял, куда делись деньги... но сайт весёлый.</li>
   </ul>
 </section>
-
-<!-- Cursor & Scripts -->
 
 <script>
 window.addEventListener('DOMContentLoaded', () => {
